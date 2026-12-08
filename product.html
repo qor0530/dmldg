@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dongmen&amp;Lil dongu Business</title>
+<script>try{if(!sessionStorage.getItem("dmldg-loaded"))document.documentElement.classList.add("is-loading")}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Science+Gothic:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="site.css">
+<style>
+  /* Figma: 제목 없음 / Desktop - 8, 9 (nodes 1:198, 1:285) – product detail, size list open in 9 */
+  .detail {
+    container-type: inline-size;
+    width: var(--page-w);
+    margin: 0 auto;
+    --k: calc(100cqw / 1440);
+  }
+  .detail-title { width: calc(434 * var(--k)); margin: 0 auto; } /* Figma: title 503,300 434x130 right under the header */
+  .detail-title img { width: 100%; height: calc(130 * var(--k)); object-fit: contain; } /* Figma box 434 x 130 (FIT) */
+
+  /* gallery and info share one grid cell: pictures are placed in design px (frame y 549 = top),
+     the info column sits on top at x 891 like in the frame */
+  .layout { display: grid; margin-top: calc(42 * var(--k)); height: calc(848 * var(--k)); } /* Figma: product box 430..1320; the info column may hang past it */ /* Figma 12/08: gallery starts 42px under the title */
+  .gallery, .info { grid-area: 1 / 1; }
+  .gallery { position: relative; height: calc(var(--gh) * var(--k)); }
+  .gallery .pic {
+    position: absolute; margin: 0;
+    left: calc(var(--x) * var(--k)); top: calc((var(--y) - 549) * var(--k));
+    width: calc(var(--w) * var(--k)); height: calc(var(--h) * var(--k));
+    object-fit: contain;
+  }
+  .gallery .pic.cover { object-fit: cover; }
+  .gallery .pinned { display: contents; }
+  .gallery .pic.flip { transform: scaleX(-1); }
+  .gallery .pic.deco { transform: rotate(calc(var(--rot, 0deg) + var(--screw, 0deg))); }
+  .gallery .pic.shadow { filter: drop-shadow(calc(var(--sx) * 1px) 4px 4px rgba(0,0,0,.25)); }
+
+  .info { position: relative; z-index: 1; margin: calc(18 * var(--k)) 0 0 calc(891 * var(--k)); width: calc(470 * var(--k)); }
+  .info h2 {
+    margin: 0; text-align: center; width: calc(412 * var(--k)); /* Figma title box 412 x 43 */
+    font: 800 max(18px, calc(40 * var(--k))) / 1.075 var(--copy-font); letter-spacing: -0.005em; color: var(--grey);
+  }
+  .info .price { margin: calc(12 * var(--k)) 0 0; padding: 0 0 calc(12 * var(--k)) calc(16 * var(--k)); font: 700 max(16px, calc(35 * var(--k))) / 1.2 var(--item-font); letter-spacing: .3em; } /* Figma box 54 tall, text sits at the top */
+
+  .size { position: relative; margin-top: calc(12 * var(--k)); z-index: 2; }
+  .size-btn, .size-list li {
+    display: flex; align-items: center; justify-content: center; position: relative;
+    width: 100%; height: calc(74 * var(--k)); min-height: 44px;
+    background: #fff; border: 1px solid #8c8c8c;
+    font: 500 max(15px, calc(35 * var(--k))) / 1 var(--item-font); color: #5e5e5e;
+    cursor: pointer;
+  }
+  .size-btn img { position: absolute; right: calc(6 * var(--k)); width: calc(56 * var(--k)); transition: transform .12s steps(2); }
+  .size-btn[aria-expanded="true"] img { transform: scaleY(-1); }
+  .size-list { position: absolute; left: 0; right: 0; top: 100%; margin: 0; padding: 0; list-style: none; }
+  .size-list[hidden] { display: none; }
+  .size-list li { opacity: .77; font-weight: 700; margin-top: -1px; }
+  .size-list li:hover, .size-list li[aria-selected="true"], .size-list li.active { opacity: 1; color: var(--ink); }
+
+  .add {
+    display: block; margin: calc(12 * var(--k)) 0 0; padding: 0; border: 0; background: none; cursor: pointer;
+    width: calc(375 * var(--k));
+  }
+  .add img { width: 100%; height: calc(267 * var(--k)); object-fit: contain; /* Figma crate 375 x 267, FIT */ transition: transform .12s steps(2); }
+  .add:hover img, .add:focus-visible img { transform: rotate(-5deg) translateY(-4%); }
+  .add span { display: block; font: 600 calc(22 * var(--k)) / 1.2 var(--nav-font); letter-spacing: .12em; color: var(--ink); }
+
+  .desc {
+    /* Figma DMLDG Web Product — Desktop (12/08): 40px, left-aligned, 370 wide, 12 under the crate */
+    margin: calc(12 * var(--k)) 0 0; width: calc(370 * var(--k)); text-align: left;
+    font: 600 calc(40 * var(--k)) / 1.2 var(--copy-font); letter-spacing: -0.005em; color: #939393;
+  }
+
+  .mdlogo-m { display: none; } /* phones only (Figma Product — Mobile) */
+  @media (min-width: 900px) { .stage.bottom .group.snaps { display: none; } } /* Figma 12/08: desktop bottom keeps only the toons */
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+    background: #000; color: #fff; padding: 12px 18px; border-radius: 4px;
+    font: 500 15px/1.3 var(--item-font); z-index: 10;
+  }
+  .toast a { color: var(--pink); margin-left: 10px; }
+  .toast[hidden] { display: none; }
+
+  .stage.bottom { aspect-ratio: 1440 / 330; --oy: 1700; }
+  .toon-l { object-fit: contain; }
+
+  @media (max-width: 899px) {
+    .detail { padding: 8px 16px 0; }
+    .detail-title { width: min(70%, 360px); }
+    .layout { display: flex; flex-direction: column; gap: 22px; margin: 18px 0 36px; height: auto; }
+    .gallery {
+      height: auto; display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory;
+      width: 100%; -webkit-overflow-scrolling: touch;
+    }
+    .gallery .pic { position: static; flex: 0 0 82%; width: auto; height: auto; aspect-ratio: var(--w) / var(--h); scroll-snap-align: center; }
+    .gallery .pinned {
+      display: block; position: relative; flex: 0 0 82%; margin: 0; align-self: center;
+      aspect-ratio: var(--ar); scroll-snap-align: center;
+    }
+    .gallery .pinned .pic {
+      position: absolute; left: var(--pl); top: var(--pt);
+      width: var(--pw); height: var(--ph); aspect-ratio: auto;
+    }
+    .gallery .pic.cover { object-fit: contain; }
+    .info { width: 100%; max-width: 520px; margin: 0 auto; }
+    .info h2 { font-size: clamp(18px, 5.3vw, 24px); width: auto; line-height: 1.3; }
+    .info .price { font-size: clamp(14px, 4vw, 18px); padding: 0; text-align: center; margin-top: 0; line-height: 1.2; letter-spacing: .24em; }
+    .size { margin-top: 14px; }
+    .size-btn, .size-list li { height: 52px; font-size: 19px; }
+    .size-btn img { width: 40px; right: 6px; }
+    .add { width: min(58%, 230px); margin: 14px auto 0; }
+    .add img { height: auto; }
+    .add span { font-size: 13px; }
+    .desc { margin-top: 26px; width: auto; text-align: right; font-size: clamp(28px, 8vw, 40px); }
+    .mdlogo-m { display: block; width: min(63%, 300px); aspect-ratio: 237 / 203; object-fit: contain; margin: 0 16px 0 auto; }
+    .snaps img.p, .stage.bottom .group.toons { display: none; } /* Figma Product — Mobile: logo + one line of copy */
+    .group.toons { display: flex; align-items: flex-end; justify-content: center; }
+    .toons .p { width: min(42vw, 200px); }
+  }
+</style>
+</head>
+<body>
+
+<div class="stage top">
+  <header class="group hdr">
+    <span class="group heads">
+      <img class="p h head" style="--x:615;--y:43;--w:125.33;--h:134.28" src="assets/web/head-dongmen.webp" alt="동맨">
+      <img class="p h head" style="--x:721.05;--y:43;--w:123.95;--h:134.28" src="assets/web/head-lildongu.webp" alt="릴동규">
+    </span>
+    <a class="p brand" style="--x:92;--y:170;--w:400" href="index.html" aria-label="Dongmen &amp; Lil dongu Business 홈">
+      <img src="assets/web/wordmark-top.webp" alt="">
+    </a>
+    <nav class="group nav" aria-label="메인 메뉴">
+      <a class="p" style="--x:101;--y:242;--w:auto" href="shop.html" aria-current="page">BUSINESS SHOP</a>
+      <a class="p" style="--x:628;--y:242;--w:auto" href="archive.html">ARCHIVE</a>
+      <a class="p" style="--x:978;--y:242;--w:auto" href="help.html">Do u need help?</a>
+    </nav>
+    <a class="p h crate" style="--x:1177;--y:28;--w:250;--h:178" href="cart.html" aria-label="장바구니"><img src="assets/web/crate.webp" alt=""></a>
+  </header>
+</div>
+
+<main class="detail">
+  <h1 class="detail-title"><a href="shop.html"><img src="assets/web/wordmark.webp" alt="Dongmen &amp; Lil dongu Business"></a></h1>
+  <div class="layout">
+    <div class="gallery" id="gallery"></div>
+    <section class="info" aria-labelledby="pname">
+      <h2 id="pname"></h2>
+      <p class="price" id="pprice"></p>
+      <div class="size">
+        <button class="size-btn" id="sizeBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="sizeList">
+          <span id="sizeLabel">small</span><img src="assets/web/chevron.webp" alt="">
+        </button>
+        <ul class="size-list" id="sizeList" role="listbox" aria-label="사이즈" tabindex="-1" hidden></ul>
+      </div>
+      <button class="add" id="add" type="button" aria-label="Add to cart tray">
+        <img src="assets/web/crate.webp" alt="">
+      </button>
+      <p class="desc" id="pdesc"></p>
+    </section>
+  </div>
+</main>
+
+<img class="mdlogo-m" src="assets/web/md-logo.webp" alt="" aria-hidden="true">
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<div class="stage bottom">
+  <div class="group snaps">
+    <img class="p h" style="--x:0;--y:1809;--w:120;--h:172" src="assets/web/snap-1.webp" alt="스냅 사진 1">
+    <img class="p h" style="--x:127;--y:1809;--w:120;--h:172" src="assets/web/snap-2.webp" alt="스냅 사진 2">
+    <p class="p copy medium small" style="--x:254;--y:1902;--w:444">We're<br>genuinely glad<br>to have you here.</p>
+  </div>
+  <div class="group toons">
+    <img class="p h toon-l" style="--x:897;--y:1733.97;--w:297.11;--h:290.78" src="assets/web/toon-lildongu.webp" alt="릴동규 캐릭터">
+    <img class="p h" style="--x:1149.45;--y:1725;--w:247.55;--h:303.02" src="assets/web/toon-dongmen.webp" alt="동맨 캐릭터">
+  </div>
+</div>
+
+<footer>
+  <p>동맨앤릴동규비즈니스</p>
+  <p class="addr">5F, Kanna Music Studio, 1693 Deogyeong-daero, Yeongtong-gu,<br> Suwon-si, Gyeonggi-do, Republic of Korea</p>
+  <p>Business man1 / Dongmen / 010-9099-3037<br>Business man2 / lil dongu / 010-7476-0585</p>
+  <p>tel / 010-9099-3037 email / <a href="mailto:dongmenandlildongu@gmail.com">dongmenandlildongu@gmail.com</a></p>
+  <p class="legal">
+    <span>대표자: 조동민,곽동규</span>
+    <span>사업장주소: 경기도 수원시 영통구 덕영대로 1693 칸나 뮤직스튜디오 5층</span>
+    <span>연락처: 01090993037</span>
+    <span>이메일: dongmenandlildongu@gmail.com</span>
+  </p>
+</footer>
+
+<script src="products.js"></script>
+<script>
+  const id = location.hash.slice(1) || new URLSearchParams(location.search).get("id");
+  const p = PRODUCTS.find((x) => x.id === id) || PRODUCTS[0];
+  document.title = `${p.name} · Dongmen&Lil dongu Business`;
+  document.getElementById("pname").textContent = p.title || p.name;
+  document.getElementById("pprice").textContent = "₩" + p.price.toLocaleString("en-US") + " KRW";
+  const descEl = document.getElementById("pdesc");
+  if (p.desc) descEl.textContent = p.desc; else descEl.remove();
+
+  // gallery
+  const g = document.getElementById("gallery");
+  const pics = p.gallery || [{ src: p.img, x: 121, y: 553, w: 600, h: 600, main: true }];
+  g.style.setProperty("--gh", Math.max(...pics.map((q) => q.y + q.h)) - 549);
+  for (const q of pics) {
+    const im = document.createElement("img");
+    im.src = q.src;
+    im.alt = q.main ? `${p.name} 앞면` : q.alt || "";
+    im.className = "pic" + (q.flip ? " flip" : "") + (q.cover ? " cover" : "") + (q.deco ? " deco" : "") + (q.shadow ? " shadow" : "");
+    if (!q.main) im.loading = "lazy";
+    for (const k of ["x", "y", "w", "h"]) im.style.setProperty("--" + k, q[k]);
+    if (q.rot) im.style.setProperty("--rot", q.rot + "deg");
+    if (q.shadow) im.style.setProperty("--sx", q.shadow);
+    if (q.tilt) im.style.transform = `rotate(${q.tilt}deg)`;
+    q.el = im;
+    g.append(im);
+  }
+
+  // The pinned photo and its bolts form one group. On desktop the group is invisible
+  // (display: contents); on phones it becomes one carousel card, with every piece placed
+  // in percent of the group's box so the bolts stay on the corners, rotated, just smaller.
+  const bolts = pics.filter((q) => q.deco), host = pics.find((q) => q.cover);
+  if (bolts.length && host) {
+    const set = [host, ...bolts];
+    const x0 = Math.min(...set.map((q) => q.x)), y0 = Math.min(...set.map((q) => q.y));
+    const uw = Math.max(...set.map((q) => q.x + q.w)) - x0, uh = Math.max(...set.map((q) => q.y + q.h)) - y0;
+    const fig = document.createElement("figure");
+    fig.className = "pinned";
+    fig.style.setProperty("--ar", `${uw} / ${uh}`);
+    host.el.before(fig);
+    for (const q of set) {
+      const s = q.el.style;
+      s.setProperty("--pl", ((q.x - x0) / uw) * 100 + "%");
+      s.setProperty("--pt", ((q.y - y0) / uh) * 100 + "%");
+      s.setProperty("--pw", (q.w / uw) * 100 + "%");
+      s.setProperty("--ph", (q.h / uh) * 100 + "%");
+      fig.append(q.el);
+    }
+  }
+
+  // size dropdown (listbox pattern)
+  const btn = document.getElementById("sizeBtn"), list = document.getElementById("sizeList"), label = document.getElementById("sizeLabel");
+  let size = SIZES[0], active = 0;
+  list.innerHTML = SIZES.map((s, i) => `<li role="option" id="opt${i}" aria-selected="${i === 0}">${s}</li>`).join("");
+  const opts = [...list.children];
+  const open = (v) => {
+    list.hidden = !v; btn.setAttribute("aria-expanded", v);
+    if (v) { active = SIZES.indexOf(size); mark(); list.focus(); }
+  };
+  const mark = () => { opts.forEach((o, i) => o.classList.toggle("active", i === active)); list.setAttribute("aria-activedescendant", "opt" + active); };
+  const choose = (i) => {
+    size = SIZES[i]; label.textContent = size;
+    opts.forEach((o, j) => o.setAttribute("aria-selected", j === i));
+    open(false); btn.focus();
+  };
+  btn.addEventListener("click", () => open(list.hidden));
+  opts.forEach((o, i) => o.addEventListener("click", () => choose(i)));
+  list.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown") { active = Math.min(active + 1, SIZES.length - 1); mark(); e.preventDefault(); }
+    else if (e.key === "ArrowUp") { active = Math.max(active - 1, 0); mark(); e.preventDefault(); }
+    else if (e.key === "Enter" || e.key === " ") { choose(active); e.preventDefault(); }
+    else if (e.key === "Escape" || e.key === "Tab") { open(false); btn.focus(); }
+  });
+  document.addEventListener("click", (e) => { if (!e.target.closest(".size")) open(false); });
+
+  // add to cart
+  const toast = document.getElementById("toast");
+  let tt;
+  document.getElementById("add").addEventListener("click", () => {
+    Cart.add(p.id, size);
+    toast.innerHTML = `ADDED · ${size}<a href="cart.html">CART TRAY →</a>`;
+    toast.hidden = false;
+    clearTimeout(tt); tt = setTimeout(() => (toast.hidden = true), 3200);
+  });
+</script>
+</body>
+</html>

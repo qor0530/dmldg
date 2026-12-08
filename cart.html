@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CART TRAY · Dongmen&amp;Lil dongu Business</title>
+<script>try{if(!sessionStorage.getItem("dmldg-loaded"))document.documentElement.classList.add("is-loading")}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Science+Gothic:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600&family=Baskervville+SC:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="site.css">
+<style>
+  /* Figma: 제목 없음 / Desktop - 17 (empty), 18, 19 (nodes 1:1039, 1:1188, 1:1283) – cart */
+  .cart {
+    container-type: inline-size;
+    position: relative;
+    width: var(--page-w);
+    min-height: calc(var(--page-px) * 1400 / 1440); /* Figma cart box 300..1700, footer at 1700 */
+    margin: 0 auto;
+    --k: calc(100cqw / 1440);
+    font-family: var(--item-font);
+  }
+  .trio { position: absolute; left: calc(254 * var(--k)); top: calc(688 * var(--k)); width: calc(1019 * var(--k)); opacity: .28; pointer-events: none; }
+
+  .cart h1 { margin: calc(73 * var(--k)) 0 0; text-align: center; font: 600 calc(38 * var(--k)) / 1.2 var(--copy-font); }
+  .count {
+    display: grid; place-items: center; margin: calc(4 * var(--k)) auto 0;
+    width: calc(35 * var(--k)); height: calc(35 * var(--k)); min-width: 26px; min-height: 26px;
+    border: 1px solid #000; border-radius: 50%; background: #fff;
+    font: 600 max(14px, calc(24 * var(--k))) / 1 var(--copy-font);
+  }
+
+  .cols { position: relative; display: grid; grid-template-columns: calc(677 * var(--k)) calc(577 * var(--k)); column-gap: calc(21 * var(--k)); margin: calc(74 * var(--k)) 0 0 calc(92 * var(--k)); align-items: start; }
+
+  .list h2 { margin: 0; padding: calc(16 * var(--k)) calc(9 * var(--k)); border-top: 2px solid #000; border-bottom: 2px solid #000; font: 700 max(13px, calc(24 * var(--k))) / 1.2 var(--item-font); }
+  .list ul { list-style: none; margin: 0; padding: 0; }
+  .line {
+    display: grid; grid-template-columns: calc(250 * var(--k)) 1fr; column-gap: calc(13 * var(--k));
+    padding: calc(24 * var(--k)) calc(9 * var(--k)) calc(20 * var(--k));
+    border-bottom: 2px solid #000;
+  }
+  .line + .line { border-top: 0; margin-top: 0; } /* Figma: lines stack 296 apart, no gap */
+  .line img { width: 100%; aspect-ratio: 1; object-fit: contain; }
+  .line .name { display: block; margin-top: calc(12 * var(--k)); color: #000; text-decoration: none; font: 500 calc(30 * var(--k)) / 1.2 var(--item-font); }
+  .line .name:hover { color: var(--pink-nav); }
+  .line .meta { margin: calc(6 * var(--k)) 0 0; line-height: 1.2; font-size: max(13px, calc(24 * var(--k))); white-space: pre; }
+  .line .meta small { display: block; font-size: 1em; } /* Figma: size line is 24 too */
+  .qty {
+    display: inline-flex; align-items: center; justify-content: space-between;
+    margin: calc(6 * var(--k)) 0 0;
+    width: calc(100 * var(--k)); min-width: 92px; height: calc(39 * var(--k)); min-height: 34px;
+    border: 1px solid #000; border-radius: 11px; background: #fff;
+  }
+  .qty button { width: 32px; height: 100%; border: 0; background: none; font: 400 22px/1 var(--item-font); cursor: pointer; }
+  .qty output { font-size: max(14px, calc(24 * var(--k))); min-width: 1.2em; text-align: center; }
+  .remove { display: block; margin: calc(6 * var(--k)) 0 0; padding: 0; border: 0; background: none; font: 400 14px var(--item-font); color: #5e5e5e; text-decoration: underline; cursor: pointer; }
+
+  .empty { padding: calc(60 * var(--k)) 0; text-align: center; border-bottom: 2px solid #000; }
+  .empty p { margin: 0; font: 600 calc(34 * var(--k)) / 1.3 var(--copy-font); }
+  .empty .kr { margin-top: .4em; font: 500 calc(22 * var(--k)) / 1.3 var(--kr-font); color: #5e5e5e; }
+  .empty a { display: inline-block; margin-top: 1.2em; color: #000; font: 500 max(13px, calc(24 * var(--k))) / 1 var(--nav-font); letter-spacing: .16em; }
+
+  .wallet {
+    position: relative; overflow: hidden; border-radius: 20px; background: #fff;
+    aspect-ratio: 577 / 522; padding: calc(43 * var(--k)) calc(30 * var(--k)) 0 calc(18 * var(--k));
+  }
+  .wallet::before { content: ""; position: absolute; inset: 0; background: url(assets/web/treasure.webp) center / cover; opacity: .54; }
+  .wallet > * { position: relative; }
+  .wallet h2 { margin: 0 0 calc(38 * var(--k)); text-align: center; white-space: nowrap; letter-spacing: -0.02em; font: 600 max(15px, calc(32 * var(--k))) / 1.2 "Baskervville SC", Georgia, serif; color: #f8f8f8; text-shadow: 0 1px 3px rgba(0,0,0,.35); }
+  .wallet dl { margin: 0; }
+  .wallet .row { display: flex; justify-content: space-between; padding: calc(18 * var(--k)) calc(12 * var(--k)) calc(18 * var(--k)) calc(37 * var(--k)); border-top: 1px solid #000; font: 500 calc(18 * var(--k)) / 1.2 var(--kr-font); }
+  .wallet .row:last-child { border-bottom: 1px solid #000; }
+  .wallet dt, .wallet dd { margin: 0; }
+  .wallet .final { position: absolute; left: calc(55 * var(--k)); right: calc(30 * var(--k)); bottom: calc(40 * var(--k)); display: flex; justify-content: space-between; align-items: baseline; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.45); }
+  .wallet .final b { font: 600 calc(64 * var(--k)) / 1 "Baskervville SC", Georgia, serif; }
+  .wallet .final span { font: 500 max(15px, calc(32 * var(--k))) / 1 var(--kr-font); }
+  .order { display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: calc(196 * var(--k)); height: calc(46 * var(--k)); min-width: 150px; min-height: 38px; margin: calc(14 * var(--k)) calc(-6 * var(--k)) 0 auto; text-decoration: none; border: 2px solid #000; border-radius: 999px; background: #000; color: #fff; font: 500 15px/1 var(--nav-font); letter-spacing: .12em; cursor: pointer; }
+  .order:hover { background: var(--pink); border-color: var(--pink); }
+
+  @media (max-width: 899px) {
+    .cart { min-height: 0; padding: 0 16px 40px; }
+    .trio { left: 50%; transform: translateX(-50%); top: 260px; width: min(100%, 520px); }
+    .cart h1 { margin-top: 14px; font-size: 28px; }
+    .count { font-size: 17px; }
+    .cols { display: flex; flex-direction: column; gap: 28px; margin: 24px auto 0; max-width: 560px; }
+    .list, .side { width: 100%; }
+    .list h2 { font-size: 16px; padding: 12px 4px; }
+    .line { grid-template-columns: 112px 1fr; column-gap: 12px; padding: 14px 4px; }
+    .line + .line { margin-top: 0; border-top: 0; }
+    .line .name { margin-top: 4px; font-size: 17px; }
+    .line .meta, .line .qty, .line .remove { margin-left: 0; }
+    .line .meta { font-size: 15px; margin-top: 2px; }
+    .order { margin-right: 0; }
+    .qty output { font-size: 16px; }
+    .empty { padding: 36px 0; }
+    .empty p { font-size: 22px; }
+    .empty .kr { font-size: 14px; }
+    .empty a { font-size: 14px; }
+    .wallet { aspect-ratio: auto; padding: 22px 16px 96px; }
+    .wallet h2 { font-size: clamp(15px, 4.6vw, 21px); margin-bottom: 18px; }
+    .wallet .row { font-size: 14px; padding: 12px 6px 12px 12px; }
+    .wallet .final { left: 22px; right: 18px; bottom: 22px; }
+    .wallet .final b { font-size: 40px; }
+    .wallet .final span { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stage top">
+  <header class="group hdr">
+    <span class="group heads">
+      <img class="p h head" style="--x:615;--y:43;--w:125.33;--h:134.28" src="assets/web/head-dongmen.webp" alt="동맨">
+      <img class="p h head" style="--x:721.05;--y:43;--w:123.95;--h:134.28" src="assets/web/head-lildongu.webp" alt="릴동규">
+    </span>
+    <a class="p brand" style="--x:92;--y:170;--w:400" href="index.html" aria-label="Dongmen &amp; Lil dongu Business 홈">
+      <img src="assets/web/wordmark-top.webp" alt="">
+    </a>
+    <nav class="group nav" aria-label="메인 메뉴">
+      <a class="p" style="--x:101;--y:242;--w:auto" href="shop.html">BUSINESS SHOP</a>
+      <a class="p" style="--x:628;--y:242;--w:auto" href="archive.html">ARCHIVE</a>
+      <a class="p" style="--x:978;--y:242;--w:auto" href="help.html">Do u need help?</a>
+    </nav>
+    <a class="p h crate" style="--x:1177;--y:28;--w:250;--h:178" href="cart.html" aria-label="장바구니" aria-current="page"><img src="assets/web/crate.webp" alt=""></a>
+  </header>
+</div>
+
+<main class="cart">
+  <img class="trio" src="assets/web/trio.webp" alt="">
+  <h1>CART TRAY</h1>
+  <div class="count" id="count" aria-label="담은 개수">0</div>
+
+  <div class="cols">
+    <section class="list" aria-labelledby="listTitle">
+      <h2 id="listTitle">The Stuff You’ve Got Your Eye On</h2>
+      <ul id="lines"></ul>
+    </section>
+
+    <aside class="side" aria-labelledby="walletTitle">
+      <div class="wallet">
+        <h2 id="walletTitle">What Your Wallet’s About to Lose</h2>
+        <dl>
+          <div class="row"><dt>총 금액</dt><dd id="sum">0 원</dd></div>
+          <div class="row"><dt>배송비</dt><dd id="ship">0 원</dd></div>
+        </dl>
+        <p class="final"><b>Final</b><span id="final">0 원</span></p>
+      </div>
+      <a class="order" id="order" href="https://ig.me/m/dongmen8lildongu" target="_blank" rel="noopener">ORDER VIA DM</a>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  <p>동맨앤릴동규비즈니스</p>
+  <p class="addr">5F, Kanna Music Studio, 1693 Deogyeong-daero, Yeongtong-gu,<br> Suwon-si, Gyeonggi-do, Republic of Korea</p>
+  <p>Business man1 / Dongmen / 010-9099-3037<br>Business man2 / lil dongu / 010-7476-0585</p>
+  <p>tel / 010-9099-3037 email / <a href="mailto:dongmenandlildongu@gmail.com">dongmenandlildongu@gmail.com</a></p>
+  <p class="legal">
+    <span>대표자: 조동민,곽동규</span>
+    <span>사업장주소: 경기도 수원시 영통구 덕영대로 1693 칸나 뮤직스튜디오 5층</span>
+    <span>연락처: 01090993037</span>
+    <span>이메일: dongmenandlildongu@gmail.com</span>
+  </p>
+</footer>
+
+<script src="products.js"></script>
+<script>
+  // Flat shipping for now; a free-shipping line will be decided later.
+  const SHIPPING = 3000;
+  const won = (n) => n.toLocaleString("ko-KR") + " 원";
+  const byId = Object.fromEntries(PRODUCTS.map((p) => [p.id, p]));
+
+  function render() {
+    const items = Cart.read().filter((i) => byId[i.id]);
+    const ul = document.getElementById("lines");
+    document.getElementById("count").textContent = Cart.count();
+    const order = document.getElementById("order");
+
+    if (!items.length) {
+      ul.innerHTML = `<li class="empty"><p>Oops! Your cart is feeling a little lonely.</p>
+        <p class="kr">(이런, 당신의 장바구니는 조금 외로워.)</p><a href="shop.html">BUSINESS SHOP →</a></li>`;
+    } else {
+      ul.innerHTML = "";
+      items.forEach((it, idx) => {
+        const p = byId[it.id];
+        const li = document.createElement("li");
+        li.className = "line";
+        li.innerHTML = `<img src="${p.img}" alt="">
+          <div><a class="name" href="product.html#${p.id}"></a>
+          <p class="meta"></p>
+          <div class="qty" role="group" aria-label="수량"><button type="button" data-d="-1" aria-label="하나 빼기">-</button><output>${it.qty}</output><button type="button" data-d="1" aria-label="하나 더">+</button></div>
+          <button class="remove" type="button">remove</button></div>`;
+        li.querySelector(".name").textContent = p.name;
+        li.querySelector(".meta").innerHTML = `${formatKRW(p.price)}<small>size / ${it.size}</small>`;
+        li.querySelectorAll(".qty button").forEach((b) => b.addEventListener("click", () => step(idx, +b.dataset.d)));
+        li.querySelector(".remove").addEventListener("click", () => step(idx, -Infinity));
+        ul.append(li);
+      });
+    }
+
+    const sum = items.reduce((n, i) => n + byId[i.id].price * i.qty, 0);
+    const ship = sum === 0 ? 0 : SHIPPING;
+    document.getElementById("sum").textContent = won(sum);
+    document.getElementById("ship").textContent = won(ship);
+    document.getElementById("final").textContent = won(sum + ship);
+    order.hidden = !items.length;
+  }
+
+  function step(idx, d) {
+    const items = Cart.read().filter((i) => byId[i.id]);
+    items[idx].qty += d;
+    Cart.write(items.filter((i) => i.qty > 0));
+  }
+
+  document.getElementById("order").addEventListener("click", async () => {
+    const items = Cart.read().filter((i) => byId[i.id]);
+    const sum = items.reduce((n, i) => n + byId[i.id].price * i.qty, 0);
+    const ship = SHIPPING;
+    const text = ["[DMLDG 주문]", ...items.map((i) => `${byId[i.id].name} / ${i.size} / ${i.qty}개`),
+      `합계 ${won(sum + ship)} (배송비 ${won(ship)})`].join("\n");
+    try { await navigator.clipboard.writeText(text); } catch {}
+  });
+
+  document.addEventListener("cart:change", render);
+  render();
+</script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BUSINESS SHOP · Dongmen&amp;Lil dongu Business</title>
+<script>try{if(!sessionStorage.getItem("dmldg-loaded"))document.documentElement.classList.add("is-loading")}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Science+Gothic:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="site.css">
+<style>
+  /* Figma: 제목 없음 / Desktop - 7 (node 1:89) – product list */
+  .shop {
+    container-type: inline-size;
+    width: var(--page-w);
+    margin: 0 auto;
+    --k: calc(100cqw / 1440);
+  }
+  .shop-title { width: calc(434 * var(--k)); margin: calc(12 * var(--k)) auto 0; }
+  .shop-title img { width: 100%; height: calc(130 * var(--k)); object-fit: contain; display: block; } /* Figma title box 434 x 130 */
+  .grid {
+    list-style: none;
+    margin: calc(30 * var(--k)) auto calc(150 * var(--k)); /* Figma: shop box ends 70 under the grid, then an 80 gap */
+    grid-auto-rows: calc(367 * var(--k)); /* Figma card 300 x 367 */
+    padding: 0;
+    width: calc(1353 * var(--k));
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    column-gap: calc(51 * var(--k));
+    row-gap: calc(113 * var(--k));
+  }
+  .item a { display: block; color: var(--ink); text-decoration: none; text-align: center; font-family: var(--item-font); }
+  .item img { width: 100%; aspect-ratio: 1; object-fit: cover; transition: transform .12s steps(2); }
+  .item a:hover img, .item a:focus-visible img { transform: rotate(-3deg) scale(1.03); }
+  .item .name { display: block; margin-top: 0; font-weight: 500; font-size: max(12px, calc(24 * var(--k))); line-height: 1.2; white-space: nowrap; letter-spacing: -0.01em; }
+  .item .price { display: block; font-weight: 700; font-size: max(14px, calc(32 * var(--k))); line-height: 1.2; white-space: pre; }
+
+  .stage.bottom { aspect-ratio: 1440 / 330; --oy: 1700; }
+  @media (min-width: 900px) { .stage.bottom .group.snaps { display: none; } } /* Figma 12/08: desktop bottom keeps only the toons */
+  .toon-l { object-fit: contain; }
+
+  @media (max-width: 899px) {
+    .shop { padding: 8px 16px 0; }
+    .shop-title { display: none; } /* Figma Shop — Mobile has no title */
+    .snaps img.p { display: none; } /* only the line of copy stays */
+    .grid { width: 100%; max-width: 640px; margin: 24px auto 0; grid-auto-rows: auto; grid-template-columns: repeat(2, 1fr); column-gap: 14px; row-gap: 30px; }
+    .item .name { margin-top: -4px; font-size: clamp(12px, 3.5vw, 17px); white-space: normal; }
+    .item .price { font-size: clamp(15px, 4.4vw, 21px); }
+    .stage.bottom { margin-top: 40px; }
+    .group.toons { display: flex; align-items: flex-end; justify-content: center; }
+    .toons .p { width: min(42vw, 200px); }
+  }
+</style>
+</head>
+<body>
+
+<div class="stage top">
+  <header class="group hdr">
+    <span class="group heads">
+      <img class="p h head" style="--x:615;--y:43;--w:125.33;--h:134.28" src="assets/web/head-dongmen.webp" alt="동맨">
+      <img class="p h head" style="--x:721.05;--y:43;--w:123.95;--h:134.28" src="assets/web/head-lildongu.webp" alt="릴동규">
+    </span>
+    <a class="p brand" style="--x:92;--y:170;--w:400" href="index.html" aria-label="Dongmen &amp; Lil dongu Business 홈">
+      <img src="assets/web/wordmark-top.webp" alt="">
+    </a>
+    <nav class="group nav" aria-label="메인 메뉴">
+      <a class="p" style="--x:101;--y:242;--w:auto" href="shop.html" aria-current="page">BUSINESS SHOP</a>
+      <a class="p" style="--x:628;--y:242;--w:auto" href="archive.html">ARCHIVE</a>
+      <a class="p" style="--x:978;--y:242;--w:auto" href="help.html">Do u need help?</a>
+    </nav>
+    <a class="p h crate" style="--x:1177;--y:28;--w:250;--h:178" href="cart.html" aria-label="장바구니"><img src="assets/web/crate.webp" alt=""></a>
+  </header>
+</div>
+
+<main class="shop">
+  <h1 class="shop-title"><img src="assets/web/wordmark.webp" alt="Dongmen &amp; Lil dongu Business"></h1>
+  <ul class="grid" id="grid"></ul>
+</main>
+
+<div class="stage bottom">
+  <div class="group snaps">
+    <img class="p h" style="--x:0;--y:1809;--w:120;--h:172" src="assets/web/snap-1.webp" alt="스냅 사진 1">
+    <img class="p h" style="--x:127;--y:1809;--w:120;--h:172" src="assets/web/snap-2.webp" alt="스냅 사진 2">
+    <p class="p copy medium small" style="--x:254;--y:1902;--w:444">We're<br>genuinely glad<br>to have you here.</p>
+  </div>
+  <div class="group toons">
+    <img class="p h toon-l" style="--x:897;--y:1733.97;--w:297.11;--h:290.78" src="assets/web/toon-lildongu.webp" alt="릴동규 캐릭터">
+    <img class="p h" style="--x:1149.45;--y:1725;--w:247.55;--h:303.02" src="assets/web/toon-dongmen.webp" alt="동맨 캐릭터">
+  </div>
+</div>
+
+<footer>
+  <p>동맨앤릴동규비즈니스</p>
+  <p class="addr">5F, Kanna Music Studio, 1693 Deogyeong-daero, Yeongtong-gu,<br> Suwon-si, Gyeonggi-do, Republic of Korea</p>
+  <p>Business man1 / Dongmen / 010-9099-3037<br>Business man2 / lil dongu / 010-7476-0585</p>
+  <p>tel / 010-9099-3037 email / <a href="mailto:dongmenandlildongu@gmail.com">dongmenandlildongu@gmail.com</a></p>
+  <p class="legal">
+    <span>대표자: 조동민,곽동규</span>
+    <span>사업장주소: 경기도 수원시 영통구 덕영대로 1693 칸나 뮤직스튜디오 5층</span>
+    <span>연락처: 01090993037</span>
+    <span>이메일: dongmenandlildongu@gmail.com</span>
+  </p>
+</footer>
+
+<script src="products.js"></script>
+<script>
+  const grid = document.getElementById("grid");
+  for (const p of PRODUCTS) {
+    const li = document.createElement("li");
+    li.className = "item";
+    li.innerHTML = `<a href="product.html#${p.id}">
+        <img src="${p.img}" alt="" loading="lazy">
+        <span class="name"></span><span class="price"></span></a>`;
+    li.querySelector(".name").textContent = p.name;
+    li.querySelector(".price").textContent = formatKRW(p.price);
+    grid.append(li);
+  }
+</script>
+</body>
+</html>
